@@ -8,7 +8,7 @@ export const YOUTUBE = {
   avatar: "/youtube-avatar.jpg",
   subscribers: "54",
   videos: "23",
-  description: "Hi, I Am W4Whiskers — this is my second channel. mewo :D",
+  description: "Hi, I Am W4Whiskers, this is my second channel. mewo :D",
   latest: [
     {
       id: "V6E1zqKRPlI",

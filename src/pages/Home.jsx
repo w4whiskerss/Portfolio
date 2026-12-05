@@ -1,68 +1,17 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import HeadModel from "../HeadModel.jsx";
+import { HOME_SCROLL } from "../homeScrollConfig.js";
 
-const SPRITES = {
-  forward: "/sprites/forward.webp",
-  right: "/sprites/right.webp",
-  downright: "/sprites/downright.webp",
-  down: "/sprites/down.webp",
-  downleft: "/sprites/downleft.webp",
-  left: "/sprites/left.webp",
-  leftup: "/sprites/leftup.webp",
-  up: "/sprites/up.webp",
-  upright: "/sprites/upright.webp",
-};
-
-const DIRECTIONS = [
-  "right",
-  "downright",
-  "down",
-  "downleft",
-  "left",
-  "leftup",
-  "up",
-  "upright",
-];
-
-const LINKS = [
-  {
-    label: "about",
-    to: "/about",
-    d: "M609 336 C651 267 699 207 748 225 C800 244 855 304 930 216",
-    c2: [854, 312],
-    end: [930, 216],
-    labelAt: [939, 186],
-  },
-  {
-    label: "channel",
-    to: "/channel",
-    d: "M385 409 C350 362 306 331 260 334 C210 337 171 342 123 280",
-    c2: [208, 383],
-    end: [123, 280],
-    labelAt: [112, 261],
-  },
-  {
-    label: "projects",
-    to: "/projects",
-    d: "M618 415 C681 470 739 483 767 420 C787 374 830 356 899 434",
-    c2: [762, 301],
-    end: [899, 434],
-    labelAt: [901, 490],
-  },
-  {
-    label: "art",
-    to: "/art",
-    d: "M363 435 C339 471 295 489 246 466 C192 441 137 422 86 498",
-    c2: [112, 352],
-    end: [86, 498],
-    labelAt: [88, 536],
-  },
-];
+gsap.registerPlugin(ScrollTrigger);
 
 function Wordmark() {
   const ref = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     let frame = 0;
     let targetX = 0;
@@ -98,195 +47,403 @@ function Wordmark() {
 
   return (
     <div ref={ref} className="home-wordmark" aria-hidden="true">
-      {"W4WHISKERS".split("").map((letter, index) => (
-        <span key={index} style={{ "--i": index }}>
-          {letter}
-        </span>
-      ))}
+      <span className="home-wordmark-text">W4WHISKERS</span>
     </div>
   );
 }
 
-function Sprite() {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    // Decode all directions once so a swap never waits on the network.
-    const preloaded = Object.values(SPRITES).map((src) => {
-      const image = new Image();
-      image.decoding = "async";
-      image.src = src;
-      return image;
-    });
-
-    let centerX = window.innerWidth / 2;
-    let centerY = window.innerHeight / 2;
-    let radius = Math.min(window.innerWidth, window.innerHeight) * 0.12;
-    let x = centerX;
-    let y = centerY;
-    let current = "forward";
-    let pending = null;
-    let pendingSince = 0;
-    let frame = 0;
-
-    const onResize = () => {
-      centerX = window.innerWidth / 2;
-      centerY = window.innerHeight / 2;
-      radius = Math.min(window.innerWidth, window.innerHeight) * 0.12;
-    };
-
-    const tick = (time) => {
-      const dx = x - centerX;
-      const dy = y - centerY;
-      let next = "forward";
-
-      // Squared distance avoids a hypot call on every moving frame.
-      if (dx * dx + dy * dy > radius * radius) {
-        const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-        next = DIRECTIONS[Math.round(((angle + 360) % 360) / 45) % 8];
-      }
-
-      if (next === current) {
-        pending = null;
-      } else if (next !== pending) {
-        pending = next;
-        pendingSince = time;
-      } else if (time - pendingSince >= 70) {
-        current = next;
-        pending = null;
-        ref.current.src = SPRITES[next];
-      }
-
-      // The loop only runs while a direction is waiting to settle.
-      frame = pending ? requestAnimationFrame(tick) : 0;
-    };
-
-    const onMove = (event) => {
-      x = event.clientX;
-      y = event.clientY;
-      if (!frame) frame = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("resize", onResize);
-      if (frame) cancelAnimationFrame(frame);
-      preloaded.length = 0;
-    };
-  }, []);
-
-  return (
-    <img
-      ref={ref}
-      className="home-sprite"
-      src={SPRITES.forward}
-      alt=""
-      aria-hidden="true"
-      draggable="false"
-      decoding="async"
-    />
-  );
+function storyTarget(layout) {
+  return {
+    modelX: layout.model.x,
+    modelY: layout.model.y,
+    modelScale: layout.model.scale,
+    turn: layout.model.turn,
+    tilt: layout.model.tilt,
+    lift: layout.model.lift,
+    camX: layout.camera.x,
+    camY: layout.camera.y,
+    camZ: layout.camera.z,
+    fov: layout.camera.fov,
+    keyLight: layout.light.key,
+    fillLight: layout.light.fill,
+    hemiLight: layout.light.hemi,
+    warm: layout.light.warm,
+    pointer: 0,
+    ...layout.pose,
+  };
 }
 
 export default function Home() {
-  return (
-    <main className="home">
-      <Wordmark />
-      <div className="home-activator" aria-hidden="true" />
-      <div className="home-figure">
-        <Sprite />
-      </div>
-      <nav className="home-links" aria-label="Page links">
-        <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="home-arrow-gradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" className="home-arrow-stop-a" />
-              <stop offset="100%" className="home-arrow-stop-b" />
-            </linearGradient>
-            <filter
-              id="home-arrow-roughen"
-              x="-20%"
-              y="-20%"
-              width="140%"
-              height="140%"
-            >
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.012 0.045"
-                numOctaves="2"
-                seed="9"
-                result="noise"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="noise"
-                scale="2.4"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-          </defs>
-          {LINKS.map((link, index) => {
-            const angle =
-              (Math.atan2(
-                link.end[1] - link.c2[1],
-                link.end[0] - link.c2[0]
-              ) *
-                180) /
-              Math.PI;
+  const [reduced, setReduced] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const motion = useRef({ ...HOME_SCROLL.initial });
+  const stageRef = useRef(null);
+  const figureRef = useRef(null);
+  const wordmarkRef = useRef(null);
+  const cardRef = useRef(null);
+  const projectsRef = useRef(null);
+  const projectsInnerRef = useRef(null);
+  const projectsWindowRef = useRef(null);
+  const projectsTrackRef = useRef(null);
 
-            return (
-              <Link
-                key={link.label}
-                to={link.to}
-                className="home-link"
-                style={{ "--i": index }}
-              >
-                <path
-                  d={link.d}
-                  pathLength="1"
-                  className="home-link-line"
-                />
-                <g
-                  transform={`translate(${link.end[0]} ${link.end[1]}) rotate(${angle})`}
-                >
-                  <path
-                    d="M-17 -9 C-12 -7 -6 -4 1 0"
-                    pathLength="1"
-                    className="home-link-head-wing"
-                  />
-                  <path
-                    d="M-16 10 C-10 7 -4 3 1 0"
-                    pathLength="1"
-                    className="home-link-head-wing home-link-head-wing--lower"
-                  />
-                </g>
-                <foreignObject
-                  x={link.labelAt[0] - 100}
-                  y={link.labelAt[1] - 34}
-                  width="200"
-                  height="44"
-                  className="home-link-label-box"
-                >
-                  <div className="home-link-label">
-                    {[...link.label].map((letter, letterIndex) => (
-                      <span
-                        key={letterIndex}
-                        className="home-link-letter"
-                        style={{ "--j": letterIndex }}
-                      >
-                        {letter}
-                      </span>
-                    ))}
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (event) => setReduced(event.matches);
+    query.addEventListener?.("change", onChange);
+    return () => query.removeEventListener?.("change", onChange);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (reduced) {
+      // Keep the one card readable without any pinning or scrubbing.
+      if (figureRef.current) figureRef.current.style.transform = "";
+      Object.assign(motion.current, HOME_SCROLL.initial);
+      return undefined;
+    }
+
+    const paintFigure = () => {
+      const state = motion.current;
+      const figure = figureRef.current;
+      if (!figure) return;
+      const x = (state.modelX ?? 0) * 100;
+      const y = (state.modelY ?? 0) * 100;
+      figure.style.transform = `translate3d(${x}vw, ${y}vh, 0) scale(${
+        state.modelScale ?? 1
+      })`;
+      state.__dirty = true;
+    };
+
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        isDesktop: "(min-width: 761px)",
+        isMobile: "(max-width: 760px)",
+      },
+      (context) => {
+        const isMobile = context.conditions.isMobile;
+        const { timing, pin } = HOME_SCROLL;
+        const story = HOME_SCROLL.story;
+        const projects = HOME_SCROLL.projects;
+        const layout = isMobile ? story.mobile : story.desktop;
+        const projectLayout = isMobile ? projects.mobile : projects.desktop;
+        const card = cardRef.current;
+        const reveals = card
+          ? Array.from(card.querySelectorAll(".chapter-reveal"))
+          : [];
+        const projectsPanel = projectsRef.current;
+        const projectsInner = projectsInnerRef.current;
+        const projectsWindow = projectsWindowRef.current;
+        const projectsTrack = projectsTrackRef.current;
+        const background = document.querySelector(".site-background");
+
+        Object.assign(motion.current, HOME_SCROLL.initial);
+        paintFigure();
+        gsap.set(wordmarkRef.current, { autoAlpha: 1, y: 0 });
+        gsap.set(card, { autoAlpha: 0 });
+        gsap.set(reveals, { y: 44, opacity: 0 });
+        gsap.set(projectsPanel, { autoAlpha: 0 });
+        gsap.set(projectsInner, { y: 36, opacity: 0 });
+        gsap.set(projectsTrack, { y: 0 });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: stageRef.current,
+            start: "top top",
+            end: () => `+=${pin.vh}%`,
+            pin: true,
+            scrub: pin.scrub,
+            anticipatePin: pin.anticipatePin,
+            invalidateOnRefresh: true,
+            onRefresh: paintFigure,
+          },
+        });
+
+        tl.to(
+          wordmarkRef.current,
+          {
+            autoAlpha: 0,
+            y: -44,
+            duration: timing.wordmarkDuration,
+            ease: "power2.in",
+          },
+          timing.wordmarkAt
+        );
+
+        tl.to(
+          motion.current,
+          {
+            ...storyTarget(layout),
+            duration: timing.modelDuration,
+            ease: "power2.inOut",
+            onUpdate: paintFigure,
+          },
+          timing.modelAt
+        );
+
+        tl.fromTo(
+          card,
+          { autoAlpha: 0 },
+          {
+            autoAlpha: 1,
+            duration: timing.cardDuration,
+            ease: "power2.out",
+          },
+          timing.cardAt
+        );
+
+        tl.fromTo(
+          reveals,
+          { y: 44, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: timing.revealDuration,
+            stagger: timing.revealStagger,
+            ease: "power2.out",
+          },
+          timing.revealAt
+        );
+
+        // Scene two: the about card steps out, the model crosses to the
+        // left, and the project reel takes over the right side.
+        tl.to(
+          card,
+          {
+            autoAlpha: 0,
+            duration: timing.aboutOutDuration,
+            ease: "power2.in",
+          },
+          timing.aboutOutAt
+        );
+
+        tl.to(
+          motion.current,
+          {
+            ...storyTarget(projectLayout),
+            duration: timing.modelLeftDuration,
+            ease: "power2.inOut",
+            onUpdate: paintFigure,
+          },
+          timing.modelLeftAt
+        );
+
+        tl.to(
+          projectsPanel,
+          {
+            autoAlpha: 1,
+            duration: timing.projectsInDuration,
+            ease: "power2.out",
+          },
+          timing.projectsInAt
+        );
+
+        tl.to(
+          projectsInner,
+          {
+            y: 0,
+            opacity: 1,
+            duration: timing.projectsInDuration,
+            ease: "power2.out",
+          },
+          timing.projectsInAt
+        );
+
+        const projectsScroll = { value: 0 };
+
+        tl.to(
+          projectsScroll,
+          {
+            value: 1,
+            duration: timing.projectsScrollDuration,
+            ease: "none",
+            onUpdate: () => {
+              if (!projectsTrack || !projectsWindow) return;
+              const distance = Math.max(
+                0,
+                projectsTrack.scrollHeight - projectsWindow.clientHeight
+              );
+              gsap.set(projectsTrack, {
+                y: -distance * projectsScroll.value,
+              });
+            },
+          },
+          timing.projectsScrollAt
+        );
+
+        if (background) {
+          tl.to(
+            background,
+            {
+              backgroundPositionY: () =>
+                `${-(window.innerHeight * projects.backgroundShiftVh)}px`,
+              duration: timing.backgroundDuration,
+              ease: "none",
+            },
+            timing.backgroundAt
+          );
+        }
+
+        if (import.meta.env.DEV)
+          window.__home = { timeline: tl, motion, gsap };
+
+        return () => {
+          tl.scrollTrigger?.kill();
+          tl.kill();
+          if (import.meta.env.DEV && window.__home?.timeline === tl) {
+            delete window.__home;
+          }
+          gsap.set(card, { clearProps: "all" });
+          gsap.set(reveals, { clearProps: "all" });
+          gsap.set(wordmarkRef.current, { clearProps: "all" });
+          gsap.set(projectsPanel, { clearProps: "all" });
+          gsap.set(projectsInner, { clearProps: "all" });
+          gsap.set(projectsTrack, { clearProps: "all" });
+          if (background) background.style.backgroundPositionY = "";
+        };
+      }
+    );
+
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh).catch(() => {});
+    window.addEventListener("load", refresh);
+
+    return () => {
+      window.removeEventListener("load", refresh);
+      mm.revert();
+    };
+  }, [reduced]);
+
+  const story = HOME_SCROLL.story;
+  const projects = HOME_SCROLL.projects;
+
+  return (
+    <main className={`home${reduced ? " home--reduced" : " home--interactive"}`}>
+      <div className="home-stage" ref={stageRef}>
+        <div className="home-wordmark-layer" ref={wordmarkRef}>
+          <Wordmark />
+        </div>
+
+        <div className="home-figure">
+          <div className="home-figure-motion" ref={figureRef}>
+            <HeadModel motion={motion} />
+          </div>
+        </div>
+
+        <div className="home-chapters">
+          <article id={`home-${story.id}`} className="home-chapter" ref={cardRef}>
+            <div className="home-chapter-panel">
+              <p className="home-chapter-kicker chapter-reveal">{story.kicker}</p>
+              <h2 className="home-chapter-title chapter-reveal">
+                {story.title}
+              </h2>
+              <p className="home-chapter-copy chapter-reveal">{story.copy}</p>
+              <ul className="home-chapter-facts chapter-reveal">
+                {story.facts.map((fact) => (
+                  <li className="home-chapter-fact" key={fact.label}>
+                    <span className="home-chapter-fact-value">
+                      {fact.value}
+                    </span>
+                    <span className="home-chapter-fact-label">
+                      {fact.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="home-chapter-stack chapter-reveal">
+                <span className="home-chapter-stack-label">Stack</span>
+                <ul className="home-chapter-stack-icons">
+                  {story.stack.map((item) => (
+                    <li className="home-chapter-stack-icon" key={item.name}>
+                      <img src={item.icon} alt={item.name} draggable="false" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="home-chapter-actions chapter-reveal">
+                <div className="home-contact-links">
+                  <a href="mailto:w4whiskerss@gmail.com">Email me</a>
+                  <Link to="/projects">Projects</Link>
+                  <Link to="/about">Full about page</Link>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <section
+            id={`home-${projects.id}`}
+            className="home-projects"
+            ref={projectsRef}
+            aria-labelledby="home-projects-title"
+          >
+            <div className="home-projects-inner" ref={projectsInnerRef}>
+              <div className="home-projects-panel">
+                <header className="home-projects-head">
+                  <p className="home-projects-kicker">{projects.kicker}</p>
+                  <div className="home-projects-title-row">
+                    <h2 id="home-projects-title" className="home-projects-title">
+                      {projects.title}
+                    </h2>
+                    <span className="home-projects-hint" aria-hidden="true">
+                      scroll ↓
+                    </span>
                   </div>
-                </foreignObject>
-              </Link>
-            );
-          })}
-        </svg>
-      </nav>
+                  <p className="home-projects-copy">{projects.copy}</p>
+                </header>
+
+                <div className="home-projects-window" ref={projectsWindowRef}>
+                  <ul className="home-projects-track" ref={projectsTrackRef}>
+                    {projects.items.map((project) => (
+                      <li
+                        className="home-project"
+                        key={project.title}
+                        style={{ "--project-accent": project.accent }}
+                      >
+                        <div className="home-project-top">
+                          <span className="home-project-category">
+                            {project.category}
+                          </span>
+                          <span className="home-project-year">
+                            {project.year}
+                          </span>
+                        </div>
+                        <h3 className="home-project-title">{project.title}</h3>
+                        <p className="home-project-desc">
+                          {project.description}
+                        </p>
+                        <div className="home-project-foot">
+                          <ul className="home-project-stack">
+                            {project.stack.map((tool) => (
+                              <li key={tool}>{tool}</li>
+                            ))}
+                          </ul>
+                          <a
+                            className="home-project-link"
+                            href={project.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View <span aria-hidden="true">↗</span>
+                          </a>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <footer className="home-projects-foot">
+                  <Link to="/projects">
+                    All projects <span aria-hidden="true">→</span>
+                  </Link>
+                </footer>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
     </main>
   );
 }

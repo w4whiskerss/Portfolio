@@ -37,15 +37,6 @@ function getStoredTheme() {
 }
 
 const LOADER_ASSETS = [
-  "/sprites/forward.webp",
-  "/sprites/right.webp",
-  "/sprites/downright.webp",
-  "/sprites/down.webp",
-  "/sprites/downleft.webp",
-  "/sprites/left.webp",
-  "/sprites/leftup.webp",
-  "/sprites/up.webp",
-  "/sprites/upright.webp",
   "/backgrounds/overworld.jpg",
   "/backgrounds/nether-night.jpg",
   "/logo.png",
@@ -351,10 +342,12 @@ function Navigation({ dark, onToggleTheme }) {
         />
       </Glass>
 
+      <Jukebox />
+
       <Menu
         className="app-menu"
         aria-label="Menu"
-        align="start"
+        align="end"
         icon={<MenuIcon />}
         items={menuItems}
       />
@@ -442,7 +435,6 @@ export default function App() {
       <div className="app-shell">
         <SiteBackground />
         <Navigation dark={dark} onToggleTheme={toggleTheme} />
-        <Jukebox />
         <Routes>
           <Route path="/" element={<Navigate to="/home" replace />} />
           <Route path="/home" element={<Home />} />
