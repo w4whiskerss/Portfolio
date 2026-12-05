@@ -152,6 +152,17 @@ export const HOME_SCROLL = {
     backgroundShiftVh: 2.6,
     items: [
       {
+        title: "W4Cuts",
+        slug: "w4cuts",
+        category: "Website + Desktop application",
+        description:
+          "A site for an AI video editor built around frame-level control, with a multi-track timeline, free keyframes and optional AI.",
+        year: "2026",
+        stack: ["Tauri", "React", "Vite"],
+        accent: "#4db8ff",
+        href: "https://w4cuts.vercel.app",
+      },
+      {
         title: "BloodlineSMP",
         slug: "bloodlinesmp",
         category: "Website + Minecraft mod/plugin",

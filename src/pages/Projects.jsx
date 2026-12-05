@@ -22,9 +22,79 @@ const COPY = {
 };
 
 // Remember: hero = 2x2, wide = 2x1, tall = 1x2, small = 1x1.
-// This hero/wide/tall/small mix fills a 4x4 desktop grid, with Averyn
-// staying directly below the BloodlineSMP hero.
+// This hero/wide/tall/small mix fills a 4x5 desktop grid, with two
+// heroes leading the shelf and the smaller tiles filling the rest.
 const RAW_PROJECTS = [
+  {
+    "title": "W4Cuts",
+    "slug": "w4cuts",
+    "category": "Website + Desktop application",
+    "categories": [
+      "websites",
+      "applications",
+      "experiments"
+    ],
+    "badge": "Website + Desktop application",
+    "description": "A website for W4Cuts, an AI video editor for desktop built around frame-level control, with a multi-track timeline, free keyframes, effects, audio tools, real-time collaboration, and optional AI editing.",
+    "userShort": "The AI video editor built around frame-level control.",
+    "quote": "Start free. Add AI when it earns its place. Move to Studio when the work demands it.",
+    "features": [
+      "Multi-track timeline with independent layers and compositing",
+      "Free keyframes with precise easing, never behind a paywall",
+      "Effects, transitions, titles, and Theme Studio",
+      "Waveform-accurate audio trimming, levelling, and sync",
+      "Frame-level scrubbing, cuts, and color adjustments",
+      "Real-time collaboration on a shared timeline",
+      "Optional AI video editing, text-to-speech, and bring-your-own-key support",
+      "ThumbPeek integration for pulling reference thumbnails"
+    ],
+    "details": [
+      {
+        "heading": "Editor",
+        "body": "W4Cuts leads with a real editing workspace: a fast multi-track timeline, independent video, text and graphic layers, keyframes with easing, an effects and transitions library, titles, Theme Studio, audio tools, and frame-level color control."
+      },
+      {
+        "heading": "Editions",
+        "body": "The free edition keeps the full editing foundation with unlimited projects, keyframes, effects, transitions, basic color and audio, and exporting. W4Cuts AI adds optional AI editing, text-to-speech, bring-your-own-key support, and a credit system. W4Cuts Studio adds professional workflow and premium creator tools."
+      },
+      {
+        "heading": "Collaboration",
+        "body": "Invite a team into one project and edit the same timeline in real time, with live presence, shared trims, transitions, and image keyframe animations."
+      },
+      {
+        "heading": "Status",
+        "body": "W4Cuts is in development. Paid editions open as early access rolls out, and previews on the site are not final."
+      }
+    ],
+    "longDescription": "# W4Cuts\n\n**W4Cuts** is a modern desktop video editor built with **Tauri**, designed around frame-level control for creators. The site introduces the editor, its editions, optional AI tools, real-time collaboration, and the ThumbPeek integration while early access opens up.\n\n## The editor\n\n- Multi-track timeline that stays fast with heavy clip stacks\n- Independent layers and compositing for video, text, and graphics\n- Keyframes with precise easing, always free\n- Effects, transitions, titles, and Theme Studio\n- Waveform-accurate audio editing\n- Frame-by-frame scrubbing, cutting, and color adjustment\n\n## Fast to start\n\nNo project wizard maze: name the project, pick the format, and start editing. The site walks through the five-step New Project flow, including FPS, ratio, resolution, and an optional description.\n\n## Editions\n\n- **W4Cuts Free**: the full editing foundation, unlimited projects, keyframes, effects, transitions, basic color and audio, frame-by-frame editing, and exporting\n- **W4Cuts AI** (₹500 / 30d): everything in Free plus AI video editing, AI text-to-speech, bring your own key, and a credit usage system\n- **W4Cuts Studio** (₹1000 / 30d): everything in AI plus professional workflow tools and premium creator features\n\n## AI as an addition\n\nAI is an optional layer on top of the same workspace, there when it helps and invisible when it does not. Features include assistive video edits, generated voiceovers on the timeline, provider keys you control, and transparent credits.\n\n## Collaboration and ThumbPeek\n\nTeams can edit one project together in real time, with live presence and shared timeline changes. ThumbPeek pulls thumbnails from creators across platforms into the editor as reference or a starting point.\n\n## Status\n\nW4Cuts is currently in development. Paid editions open as early access rolls out, and previews are not final.",
+    "notes": "The site is live and collecting early access signups while the desktop editor is still in development.",
+    "stack": [
+      "Tauri",
+      "React",
+      "Vite"
+    ],
+    "status": "in development",
+    "year": "2026",
+    "image": "/projects/w4cuts.png",
+    "alt": "W4Cuts website home page",
+    "size": "hero",
+    "accent": "#4db8ff",
+    "href": "https://w4cuts.vercel.app",
+    "links": [
+      {
+        "label": "Visit W4Cuts",
+        "href": "https://w4cuts.vercel.app"
+      },
+      {
+        "label": "Get early access",
+        "href": "https://w4cuts.vercel.app/#waitlist"
+      },
+      {
+        "label": "Join Discord",
+        "href": "https://discord.gg/dRtTMWwbd"
+      }
+    ]
+  },
   {
     "title": "BloodlineSMP",
     "slug": "bloodlinesmp",
