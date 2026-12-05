@@ -86,8 +86,6 @@ export default function Home() {
   const cardRef = useRef(null);
   const projectsRef = useRef(null);
   const projectsInnerRef = useRef(null);
-  const projectsWindowRef = useRef(null);
-  const projectsTrackRef = useRef(null);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -135,8 +133,13 @@ export default function Home() {
           : [];
         const projectsPanel = projectsRef.current;
         const projectsInner = projectsInnerRef.current;
-        const projectsWindow = projectsWindowRef.current;
-        const projectsTrack = projectsTrackRef.current;
+        const leaves = projectsPanel
+          ? Array.from(projectsPanel.querySelectorAll(".home-book-leaf"))
+          : [];
+        const indexRows = projectsPanel
+          ? Array.from(projectsPanel.querySelectorAll(".home-book-index li"))
+          : [];
+        const pageNumber = projectsPanel?.querySelector(".home-book-page-number");
         const background = document.querySelector(".site-background");
 
         Object.assign(motion.current, HOME_SCROLL.initial);
@@ -146,7 +149,6 @@ export default function Home() {
         gsap.set(reveals, { y: 44, opacity: 0 });
         gsap.set(projectsPanel, { autoAlpha: 0 });
         gsap.set(projectsInner, { y: 36, opacity: 0 });
-        gsap.set(projectsTrack, { y: 0 });
 
         const tl = gsap.timeline({
           defaults: { ease: "none" },
@@ -209,7 +211,7 @@ export default function Home() {
         );
 
         // Scene two: the about card steps out, the model crosses to the
-        // left, and the project reel takes over the right side.
+        // left, and the project book takes over the right side.
         tl.to(
           card,
           {
@@ -252,27 +254,60 @@ export default function Home() {
           timing.projectsInAt
         );
 
-        const projectsScroll = { value: 0 };
+        // Each page leaf is a real 3D plane hinged on the book spine. Scrubbing
+        // the story rotates one leaf at a time; the next page sits underneath.
+        const pageTurn = { value: 0 };
+        const pageTotal = Math.max(1, leaves.length);
 
-        tl.to(
-          projectsScroll,
-          {
-            value: 1,
-            duration: timing.projectsScrollDuration,
-            ease: "none",
-            onUpdate: () => {
-              if (!projectsTrack || !projectsWindow) return;
-              const distance = Math.max(
-                0,
-                projectsTrack.scrollHeight - projectsWindow.clientHeight
-              );
-              gsap.set(projectsTrack, {
-                y: -distance * projectsScroll.value,
-              });
+        const paintBook = (value) => {
+          const clamped = Math.max(0, Math.min(pageTotal - 1, value));
+          const active = Math.max(
+            0,
+            Math.min(pageTotal - 1, Math.round(clamped))
+          );
+
+          leaves.forEach((leaf, index) => {
+            const raw = Math.max(0, Math.min(1, clamped - index));
+            const eased = raw * raw * (3 - 2 * raw);
+            leaf.style.transform = `rotateY(${(-180 * eased).toFixed(3)}deg)`;
+            leaf.style.visibility = eased > 0.5 ? "hidden" : "visible";
+            leaf.style.setProperty(
+              "--leaf-shade",
+              (Math.sin(Math.PI * raw) * 0.42).toFixed(3)
+            );
+            leaf.toggleAttribute("inert", index !== active);
+            leaf.classList.toggle("is-current", index === active);
+          });
+
+          indexRows.forEach((row, index) => {
+            const current = index === active;
+            row.classList.toggle("is-active", current);
+            if (current) {
+              row.setAttribute("aria-current", "true");
+            } else {
+              row.removeAttribute("aria-current");
+            }
+          });
+
+          if (pageNumber) {
+            pageNumber.textContent = String(active + 1).padStart(2, "0");
+          }
+        };
+
+        paintBook(0);
+
+        if (pageTotal > 1) {
+          tl.to(
+            pageTurn,
+            {
+              value: pageTotal - 1,
+              duration: timing.pageTurnDuration,
+              ease: "none",
+              onUpdate: () => paintBook(pageTurn.value),
             },
-          },
-          timing.projectsScrollAt
-        );
+            timing.pageTurnAt
+          );
+        }
 
         if (background) {
           tl.to(
@@ -301,7 +336,17 @@ export default function Home() {
           gsap.set(wordmarkRef.current, { clearProps: "all" });
           gsap.set(projectsPanel, { clearProps: "all" });
           gsap.set(projectsInner, { clearProps: "all" });
-          gsap.set(projectsTrack, { clearProps: "all" });
+          leaves.forEach((leaf) => {
+            leaf.style.transform = "";
+            leaf.style.visibility = "";
+            leaf.style.removeProperty("--leaf-shade");
+            leaf.removeAttribute("inert");
+            leaf.classList.remove("is-current");
+          });
+          indexRows.forEach((row) => {
+            row.classList.remove("is-active");
+            row.removeAttribute("aria-current");
+          });
           if (background) background.style.backgroundPositionY = "";
         };
       }
@@ -380,65 +425,95 @@ export default function Home() {
             aria-labelledby="home-projects-title"
           >
             <div className="home-projects-inner" ref={projectsInnerRef}>
-              <div className="home-projects-panel">
-                <header className="home-projects-head">
-                  <p className="home-projects-kicker">{projects.kicker}</p>
-                  <div className="home-projects-title-row">
-                    <h2 id="home-projects-title" className="home-projects-title">
+              <div className="home-book">
+                <div className="home-book-page home-book-page--left">
+                  <header className="home-book-head">
+                    <p className="home-book-kicker">{projects.kicker}</p>
+                    <h2
+                      id="home-projects-title"
+                      className="about-title home-book-title"
+                    >
                       {projects.title}
                     </h2>
-                    <span className="home-projects-hint" aria-hidden="true">
-                      scroll ↓
-                    </span>
-                  </div>
-                  <p className="home-projects-copy">{projects.copy}</p>
-                </header>
+                    <p className="home-book-copy">{projects.copy}</p>
+                  </header>
 
-                <div className="home-projects-window" ref={projectsWindowRef}>
-                  <ul className="home-projects-track" ref={projectsTrackRef}>
-                    {projects.items.map((project) => (
+                  <ol className="home-book-index">
+                    {projects.items.map((project, index) => (
                       <li
-                        className="home-project"
                         key={project.title}
-                        style={{ "--project-accent": project.accent }}
+                        className={index === 0 ? "is-active" : undefined}
+                        aria-current={index === 0 ? "true" : undefined}
                       >
-                        <div className="home-project-top">
-                          <span className="home-project-category">
-                            {project.category}
-                          </span>
-                          <span className="home-project-year">
-                            {project.year}
-                          </span>
-                        </div>
-                        <h3 className="home-project-title">{project.title}</h3>
-                        <p className="home-project-desc">
-                          {project.description}
-                        </p>
-                        <div className="home-project-foot">
-                          <ul className="home-project-stack">
-                            {project.stack.map((tool) => (
-                              <li key={tool}>{tool}</li>
-                            ))}
-                          </ul>
-                          <a
-                            className="home-project-link"
-                            href={project.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            View <span aria-hidden="true">↗</span>
-                          </a>
-                        </div>
+                        <span className="home-book-index-number">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="home-book-index-name">
+                          {project.title}
+                        </span>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
+
+                  <footer className="home-book-foot">
+                    <span className="home-book-page-count">
+                      <span className="home-book-page-number">01</span>
+                      <span aria-hidden="true">
+                        {" / "}
+                        {String(projects.items.length).padStart(2, "0")}
+                      </span>
+                    </span>
+                    <span className="home-book-hint">{projects.hint}</span>
+                    <Link to="/projects">
+                      All projects <span aria-hidden="true">→</span>
+                    </Link>
+                  </footer>
                 </div>
 
-                <footer className="home-projects-foot">
-                  <Link to="/projects">
-                    All projects <span aria-hidden="true">→</span>
-                  </Link>
-                </footer>
+                <div className="home-book-stack">
+                  {projects.items.map((project, index) => (
+                    <article
+                      className={`home-book-leaf project-name--themed project-name--${project.slug}`}
+                      key={project.title}
+                      style={{
+                        "--project-accent": project.accent,
+                        zIndex: projects.items.length - index,
+                      }}
+                    >
+                      <div className="home-book-leaf-top">
+                        <span className="home-book-leaf-category">
+                          {project.category}
+                        </span>
+                        <span className="home-book-leaf-year">
+                          {project.year}
+                        </span>
+                      </div>
+                      <span className="home-book-leaf-number" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="home-book-leaf-title">{project.title}</h3>
+                      <p className="home-book-leaf-desc">
+                        {project.description}
+                      </p>
+                      <div className="home-book-leaf-foot">
+                        <ul className="home-book-leaf-stack">
+                          {project.stack.map((tool) => (
+                            <li key={tool}>{tool}</li>
+                          ))}
+                        </ul>
+                        <a
+                          className="home-book-leaf-link"
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          View <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                  <span className="home-book-spine" aria-hidden="true" />
+                </div>
               </div>
             </div>
           </section>

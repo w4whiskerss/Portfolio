@@ -53,7 +53,7 @@ export const HOME_SCROLL = {
     ...pose(),
   },
 
-  // One pinned stage with two scenes: the about card, then a projects reel.
+  // One pinned stage with two scenes: the about card, then a project book.
   // The stage stays locked while both scenes scrub.
   pin: {
     vh: 230,
@@ -71,15 +71,15 @@ export const HOME_SCROLL = {
     revealAt: 0.34,
     revealDuration: 0.32,
     revealStagger: 0.05,
-    // Scene two: swap the card for the projects reel.
+    // Scene two: swap the card for the project book.
     aboutOutAt: 1.3,
     aboutOutDuration: 0.22,
     modelLeftAt: 1.26,
     modelLeftDuration: 0.46,
     projectsInAt: 1.42,
     projectsInDuration: 0.26,
-    projectsScrollAt: 1.76,
-    projectsScrollDuration: 1.6,
+    pageTurnAt: 1.76,
+    pageTurnDuration: 1.6,
     backgroundAt: 0.2,
     backgroundDuration: 3.16,
   },
@@ -141,17 +141,19 @@ export const HOME_SCROLL = {
     },
   },
 
-  // Scene two: the character crosses to the left while the project reel
-  // scrubs past on the right. The list itself is moved by the timeline.
+  // Scene two: the character crosses to the left while the project book
+  // turns its pages on the right. Leaf rotation is driven by the timeline.
   projects: {
     id: "projects",
     kicker: "selected work",
     title: "Projects",
     copy: "A few things I've shipped, from Minecraft plugins and mods to full websites.",
+    hint: "scroll to turn the page",
     backgroundShiftVh: 2.6,
     items: [
       {
         title: "BloodlineSMP",
+        slug: "bloodlinesmp",
         category: "Website + Minecraft mod/plugin",
         description:
           "A Minecraft plugin with bloodlines and abilities, plus a Fabric mod that renders the HUD, cooldowns and keybinds.",
@@ -162,6 +164,7 @@ export const HOME_SCROLL = {
       },
       {
         title: "Playerbatch",
+        slug: "playerbatch",
         category: "Minecraft mod",
         description:
           "A Fabric + Carpet mod for spawning and controlling large groups of fake players, with formations, kits and presets.",
@@ -172,6 +175,7 @@ export const HOME_SCROLL = {
       },
       {
         title: "MivqoChats",
+        slug: "mivqochats",
         category: "Website",
         description:
           "A customizable chat platform built as an alternative to Discord, with the features people keep asking for.",
@@ -182,6 +186,7 @@ export const HOME_SCROLL = {
       },
       {
         title: "AverynSMP",
+        slug: "averynsmp",
         category: "Website + Minecraft server",
         description:
           "A Minecraft-themed site for my survival series, built around the world, characters and episodes.",
@@ -192,6 +197,7 @@ export const HOME_SCROLL = {
       },
       {
         title: "WhiskyBot",
+        slug: "whiskybot",
         category: "Website + Discord bot",
         description:
           "A public utility Discord bot with a matching site for setup, commands and invites.",
@@ -202,6 +208,7 @@ export const HOME_SCROLL = {
       },
       {
         title: "Lite Pix",
+        slug: "lite-pix",
         category: "Website",
         description:
           "In-browser image compression that never uploads your files, powered by Canvas and WebAssembly.",
@@ -212,6 +219,7 @@ export const HOME_SCROLL = {
       },
       {
         title: "Thumbpeek",
+        slug: "thumbpeek",
         category: "Website",
         description:
           "Download video thumbnails at any resolution, without the sketchy ad-filled sites.",
@@ -222,6 +230,7 @@ export const HOME_SCROLL = {
       },
       {
         title: "MivqoGames",
+        slug: "mivqogames",
         category: "Website",
         description: "A game hub for quick browser games and small experiments.",
         year: "2026",
@@ -235,13 +244,14 @@ export const HOME_SCROLL = {
       camera: { x: -0.01, y: 0.05, z: 4.5, fov: 30 },
       light: { key: 2.05, fill: 0.72, hemi: 2.15, warm: 0.52 },
       pose: pose({
-        headY: 0.1,
-        headZ: -0.075,
-        waistY: 0.035,
-        armLZ: -2.35,
-        armLX: -0.18,
-        armLY: 0.12,
-        armRZ: 0.08,
+        headY: 0.14,
+        headZ: -0.05,
+        waistY: 0.05,
+        armLZ: -1.05,
+        armLX: 0.18,
+        armLY: 0.04,
+        armRZ: 0.14,
+        armRX: -0.06,
         legRZ: -0.03,
         legLZ: 0.02,
       }),
@@ -251,13 +261,14 @@ export const HOME_SCROLL = {
       camera: { x: 0.02, y: 0.02, z: 4.72, fov: 30 },
       light: { key: 2.05, fill: 0.72, hemi: 2.15, warm: 0.52 },
       pose: pose({
-        headY: 0.1,
-        headZ: -0.075,
-        waistY: 0.035,
-        armLZ: -2.35,
-        armLX: -0.18,
-        armLY: 0.12,
-        armRZ: 0.08,
+        headY: 0.14,
+        headZ: -0.05,
+        waistY: 0.05,
+        armLZ: -1.05,
+        armLX: 0.18,
+        armLY: 0.04,
+        armRZ: 0.14,
+        armRX: -0.06,
         legRZ: -0.03,
         legLZ: 0.02,
       }),
