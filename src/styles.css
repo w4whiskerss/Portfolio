@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Fredoka:wght@300..700&family=Manrope:wght@200..800&family=Nunito:wght@400..700&family=Outfit:wght@400..700&family=Pacifico&family=Permanent+Marker&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Syne:wght@600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Fredoka:wght@300..700&family=Manrope:wght@200..800&family=Nunito:wght@400..700&family=Outfit:wght@400..700&family=Pacifico&family=Permanent+Marker&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap");
 
 :root {
   --arrow-color: #ffd79a;
@@ -2794,19 +2794,19 @@ html[data-theme="dark"] .project-modal {
 }
 
 .project-name--w4cuts {
-  --project-title-font: "Syne", "Outfit", sans-serif;
+  --project-title-font: "Pacifico", cursive;
   --project-title-gradient: linear-gradient(
     100deg,
     #f7f7f8 0%,
     #4db8ff 55%,
     #1d4ed8 100%
   );
-  --project-title-weight: 800;
-  --project-title-tracking: -0.01em;
+  --project-title-weight: 400;
+  --project-title-tracking: 0.01em;
   --project-title-shadow: drop-shadow(0 2px 12px rgba(77, 184, 255, 0.45));
-  --project-tile-title-size: clamp(24px, 2.5vw, 40px);
-  --project-modal-title-size: clamp(40px, 6.4vw, 66px);
-  --project-mobile-title-size: 28px;
+  --project-tile-title-size: clamp(26px, 2.7vw, 44px);
+  --project-modal-title-size: clamp(42px, 6.6vw, 70px);
+  --project-mobile-title-size: 30px;
 }
 
 .project-modal-description {
