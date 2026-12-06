@@ -84,6 +84,7 @@ body {
   z-index: 10;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   width: min(912px, calc(100vw - 32px));
   transform: translateX(-50%);
@@ -306,7 +307,7 @@ body {
 
 .navbar-slot {
   display: flex;
-  flex: 1;
+  flex: none;
   min-width: 0;
   justify-content: center;
 }
