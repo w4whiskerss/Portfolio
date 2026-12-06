@@ -304,19 +304,26 @@ body {
   text-decoration: none;
 }
 
-.navbar {
-  --lg-tab-width: clamp(58px, 17vw, 108px);
-  --lg-tab-height: 38px;
+.navbar-slot {
   display: flex;
   flex: 1;
   min-width: 0;
   justify-content: center;
-  padding: 8px 16px;
+}
+
+.navbar {
+  --lg-tab-width: clamp(58px, 17vw, 96px);
+  --lg-tab-height: 38px;
+  display: flex;
+  flex: none;
+  min-width: 0;
+  justify-content: center;
+  padding: 2px;
   border-radius: 20px;
 }
 
 .navbar .lg-tab-bar {
-  --lg-tab-width: clamp(58px, 17vw, 108px);
+  --lg-tab-width: clamp(58px, 17vw, 96px);
   --lg-tab-height: 38px;
 }
 
@@ -3439,7 +3446,7 @@ html[data-theme="dark"] .jukebox-cover--empty {
 
   .navbar {
     --lg-tab-width: clamp(46px, calc((100vw - 230px) / 5), 96px);
-    padding: 7px 10px;
+    padding: 2px;
   }
 
   .navbar .lg-tab-bar {
@@ -3495,15 +3502,15 @@ html[data-theme="dark"] .jukebox-cover--empty {
   }
 
   .navbar {
-    --lg-tab-width: clamp(30px, calc((100vw - 144px) / 5), 88px);
+    --lg-tab-width: clamp(30px, calc((100vw - 150px) / 5), 88px);
     --lg-tab-height: 38px;
     --lg-lens-grow-x: 18px;
-    padding: 4px;
+    padding: 2px;
     border-radius: 20px;
   }
 
   .navbar .lg-tab-bar {
-    --lg-tab-width: clamp(30px, calc((100vw - 144px) / 5), 88px);
+    --lg-tab-width: clamp(30px, calc((100vw - 150px) / 5), 88px);
     --lg-tab-height: 38px;
     --lg-lens-grow-x: 18px;
   }

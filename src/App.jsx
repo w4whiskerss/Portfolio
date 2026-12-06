@@ -21,7 +21,7 @@ const items = [
   { value: "about", label: "About", href: "/about" },
   { value: "projects", label: "Projects", href: "/projects" },
   { value: "channel", label: "Channel", href: "/channel" },
-  { value: "art", label: "Art", href: "/art" },
+  { value: "art", label: "Gallery", href: "/art" },
 ];
 
 const THEME_STORAGE_KEY = "w4whiskers-theme";
@@ -332,15 +332,17 @@ function Navigation({ dark, onToggleTheme }) {
         )}
       </div>
 
-      <Glass className="navbar">
-        <TabBar
-          aria-label="Main navigation"
-          items={items}
-          value={value}
-          link={NavLink}
-          style={{ "--lg-lens-grow-y": "20px" }}
-        />
-      </Glass>
+      <div className="navbar-slot">
+        <Glass className="navbar">
+          <TabBar
+            aria-label="Main navigation"
+            items={items}
+            value={value}
+            link={NavLink}
+            style={{ "--lg-lens-grow-y": "20px" }}
+          />
+        </Glass>
+      </div>
 
       <Jukebox />
 
