@@ -2233,7 +2233,12 @@ html[data-theme="dark"] .conveyor-item {
 .projects-page {
   --page-gutter: clamp(20px, 5vw, 72px);
   --bento-gap: 18px;
-  --bento-row: 180px;
+  /* Keep tile proportions stable as the viewport changes so card images crop
+     the same way on every device. One column of the 4-column grid is a 3:2
+     tile. */
+  --bento-row: calc(
+    (100vw - 2 * var(--page-gutter) - 3 * var(--bento-gap)) / 4 * 2 / 3
+  );
   padding-bottom: 150px;
 }
 
@@ -2613,7 +2618,7 @@ html[data-theme="dark"] .project-modal {
 .project-modal-hero {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 9;
   border-radius: 14px;
   background: rgba(0, 0, 0, 0.16);
 }
@@ -3191,24 +3196,26 @@ html[data-theme="light"] .md-code-block {
     max-height: calc(100vh - 24px);
     border-radius: 18px;
   }
-
-  .project-modal-hero {
-    aspect-ratio: 16 / 9;
-  }
 }
 
 @media (min-width: 1024px) {
   /* Cap spans when a filter leaves only one or two tiles. */
   .bento-grid[data-count="1"] {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 
   .bento-grid[data-count="1"] .bento-tile {
     grid-column: 1 / -1;
     grid-row: auto;
+    aspect-ratio: 3 / 2;
   }
 
   .bento-grid[data-count="2"] {
+    /* Two-column grid: keep the same 3:2 base tile. */
+    --bento-row: calc(
+      (100vw - 2 * var(--page-gutter) - var(--bento-gap)) / 2 * 2 / 3
+    );
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3234,17 +3241,26 @@ html[data-theme="light"] .md-code-block {
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
+  .projects-page {
+    /* Two-column grid: keep the same 3:2 base tile. */
+    --bento-row: calc(
+      (100vw - 2 * var(--page-gutter) - var(--bento-gap)) / 2 * 2 / 3
+    );
+  }
+
   .bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .bento-grid[data-count="1"] {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 
   .bento-grid[data-count="1"] .bento-tile {
     grid-column: 1 / -1;
     grid-row: auto;
+    aspect-ratio: 3 / 2;
   }
 
   .bento-tile--hero {
@@ -3279,7 +3295,7 @@ html[data-theme="light"] .md-code-block {
   .bento-tile {
     grid-column: 1 / -1;
     grid-row: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
   }
 
   .bento-tile-copy {
