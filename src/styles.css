@@ -63,7 +63,11 @@ body {
   background-image: var(--site-bg);
   background-position: top center;
   background-repeat: no-repeat;
-  background-size: 100% auto;
+  /* The backdrop is a very tall panorama. Scale it from the viewport height so
+     every screen sees the same slice of the scene instead of zooming way out
+     on narrow portrait screens. The width floor keeps the image covering the
+     viewport on landscape phones and ultrawide displays. */
+  background-size: max(100vw, calc(100vh * 16 / 9)) auto;
   image-rendering: pixelated;
   pointer-events: none;
 }
