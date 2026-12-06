@@ -2314,13 +2314,6 @@ html[data-theme="dark"] .conveyor-item {
   text-transform: uppercase;
 }
 
-.projects-page .projects-current-copy {
-  max-width: 48ch;
-  margin: 0;
-  padding: 12px 0 0;
-  color: var(--editor-muted);
-}
-
 .bento-grid {
   display: grid;
   grid-column: 1 / -1;

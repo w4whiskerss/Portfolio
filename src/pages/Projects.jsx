@@ -12,15 +12,6 @@ const CATEGORIES = [
   { value: "experiments", label: "Experiments" },
 ];
 
-const COPY = {
-  all: "Everything I've made, in one place.",
-  websites: "Sites, landing pages, and little corners of the web.",
-  applications: "Things with buttons, interfaces and an actual job to do.",
-  "discord-bots": "Bots I built for servers (and a few inside jokes).",
-  minecraft: "Server plugins, client mods, and the sites that go with them.",
-  experiments: "Quick ideas, sketches, and things I was just curious about.",
-};
-
 // Remember: hero = 2x2, wide = 2x1, tall = 1x2, small = 1x1.
 // This hero/wide/tall/small mix fills a 4x5 desktop grid, with two
 // heroes leading the shelf and the smaller tiles filling the rest.
@@ -831,15 +822,10 @@ export default function Projects() {
           <header className="about-header">
             <span className="about-kicker">stuff I build</span>
             <h1 className="about-title">Projects</h1>
-            <p className="about-lead">
-              I like making things. Pick a shelf below and I&apos;ll show you
-              what&apos;s on it.
-            </p>
           </header>
 
           <section className="about-section projects-current">
             <h2 className="about-section-title">{current.label}</h2>
-            <p className="about-lead projects-current-copy">{COPY[current.value]}</p>
 
             {visibleProjects.length ? (
               <div className="bento-grid" data-count={visibleProjects.length}>
