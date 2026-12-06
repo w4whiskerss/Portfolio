@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Fredoka:wght@300..700&family=Manrope:wght@200..800&family=Nunito:wght@400..700&family=Outfit:wght@400..700&family=Pacifico&family=Permanent+Marker&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Bungee&family=Fredoka:wght@300..700&family=Manrope:wght@200..800&family=Nunito:wght@400..700&family=Outfit:wght@400..700&family=Pacifico&family=Permanent+Marker&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap");
 
 :root {
   --arrow-color: #ffd79a;
@@ -2010,6 +2010,14 @@ html[data-theme="light"] .about-page {
   font-weight: 400;
   line-height: 1;
   -webkit-background-clip: text;
+}
+
+/* Page headers use a softer display face than the Anton wordmark and cards. */
+.about-page .about-title {
+  font-family: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
 }
 
 .about-title-name {
