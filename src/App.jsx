@@ -354,7 +354,7 @@ function Navigation({ dark, onToggleTheme }) {
 
       {copied && (
         <span className="copy-toast" role="status">
-          Email copied
+          Email copied!
         </span>
       )}
     </div>

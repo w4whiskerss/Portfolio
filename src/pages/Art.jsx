@@ -6,9 +6,9 @@ export default function Art() {
           <span className="about-kicker">coming soon</span>
           <h1 className="about-title">Art</h1>
           <p className="about-lead">
-            This gallery is still being put together. Drawings, thumbnails, and
-            work in progress will land here. Until then, Instagram is the best
-            place to see what I&apos;m making.
+            I&apos;m still putting this gallery together. Drawings, thumbnails
+            and works in progress will end up here. Until then, Instagram is the
+            best place to see what I&apos;m making.
           </p>
           <div className="about-links">
             <a

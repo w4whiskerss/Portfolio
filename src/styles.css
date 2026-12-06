@@ -2876,6 +2876,25 @@ html[data-theme="dark"] .project-modal {
   line-height: 1.5;
 }
 
+.project-modal-notes .project-modal-markdown {
+  color: var(--editor-muted);
+  font-size: 13px;
+}
+
+.project-modal-notes .project-modal-markdown h1,
+.project-modal-notes .project-modal-markdown h2,
+.project-modal-notes .project-modal-markdown h3,
+.project-modal-notes .project-modal-markdown h4,
+.project-modal-notes .project-modal-markdown h5,
+.project-modal-notes .project-modal-markdown h6 {
+  color: var(--editor-text);
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
 .project-modal-label {
   display: block;
   color: var(--arrow-color-2);

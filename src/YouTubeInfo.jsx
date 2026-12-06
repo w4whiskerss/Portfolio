@@ -8,11 +8,11 @@ export const YOUTUBE = {
   avatar: "/youtube-avatar.jpg",
   subscribers: "54",
   videos: "23",
-  description: "Hi, I Am W4Whiskers, this is my second channel. mewo :D",
+  description: "Hi, I'm W4Whiskers, and this is my second channel. mewo :D",
   latest: [
     {
       id: "V6E1zqKRPlI",
-      title: "Kal & Waws play wordle! #minecraft #couple #shorts",
+      title: "Kal & Waws play Wordle! #minecraft #couple #shorts",
       url: "https://www.youtube.com/shorts/V6E1zqKRPlI",
     },
     {

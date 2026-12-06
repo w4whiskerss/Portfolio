@@ -88,7 +88,7 @@ export const HOME_SCROLL = {
     id: "about",
     kicker: "developer & digital artist",
     title: "Hi, I'm W4Whiskers.",
-    copy: "I'm a self-taught developer and digital artist. I build responsive websites with React and Vite, write Minecraft mods and plugins in Java, and handle the design and illustration myself, so projects ship end to end. I care about clean interfaces, smooth motion, and the details that make a product feel finished.",
+    copy: "I'm a self-taught developer and digital artist. I make websites with React and Vite, write Minecraft mods and plugins in Java, and draw the art and design the interfaces myself, so I can take a project from first idea to finished thing on my own. I'm a little obsessed with clean layouts, smooth animations, and the small details that make something feel done.",
     facts: [
       { value: "Frontend", label: "React & Vite" },
       { value: "Java", label: "mods & plugins" },
@@ -147,16 +147,16 @@ export const HOME_SCROLL = {
     id: "projects",
     kicker: "selected work",
     title: "Projects",
-    copy: "A few things I've shipped, from Minecraft plugins and mods to full websites.",
+    copy: "Some of the stuff I've made, from Minecraft plugins and mods to full websites.",
     hint: "scroll to turn the page",
     backgroundShiftVh: 2.6,
     items: [
       {
         title: "W4Cuts",
         slug: "w4cuts",
-        category: "Website + Desktop application",
+        category: "Website + Desktop app",
         description:
-          "A site for an AI video editor built around frame-level control, with a multi-track timeline, free keyframes and optional AI.",
+          "A video editor that gives you control over every single frame. It has a multi-track timeline, free keyframes, and AI you can use if you want it.",
         year: "2026",
         stack: ["Tauri", "React", "Vite"],
         accent: "#4db8ff",
@@ -167,7 +167,7 @@ export const HOME_SCROLL = {
         slug: "bloodlinesmp",
         category: "Website + Minecraft mod/plugin",
         description:
-          "A Minecraft plugin with bloodlines and abilities, plus a Fabric mod that renders the HUD, cooldowns and keybinds.",
+          "A Minecraft plugin where every player gets a bloodline with its own abilities, plus a Fabric mod that shows your HUD, cooldowns and keybinds.",
         year: "2026",
         stack: ["Java", "Fabric", "Paper"],
         accent: "#f97316",
@@ -189,7 +189,7 @@ export const HOME_SCROLL = {
         slug: "mivqochats",
         category: "Website",
         description:
-          "A customizable chat platform built as an alternative to Discord, with the features people keep asking for.",
+          "A chat platform you can customize however you want, built as a Discord alternative with the features people keep asking for.",
         year: "2026",
         stack: ["React", "Next.js", "Supabase"],
         accent: "#06b6d4",
@@ -200,7 +200,7 @@ export const HOME_SCROLL = {
         slug: "averynsmp",
         category: "Website + Minecraft server",
         description:
-          "A Minecraft-themed site for my survival series, built around the world, characters and episodes.",
+          "The website for my Minecraft survival series, with the world, the characters and the episodes.",
         year: "2026",
         stack: ["React", "Next.js"],
         accent: "#a855f7",
@@ -211,7 +211,7 @@ export const HOME_SCROLL = {
         slug: "whiskybot",
         category: "Website + Discord bot",
         description:
-          "A public utility Discord bot with a matching site for setup, commands and invites.",
+          "A public utility Discord bot, with a website for setup, commands and invite links.",
         year: "2026",
         stack: ["React", "Next.js"],
         accent: "#5865f2",
@@ -222,7 +222,7 @@ export const HOME_SCROLL = {
         slug: "lite-pix",
         category: "Website",
         description:
-          "In-browser image compression that never uploads your files, powered by Canvas and WebAssembly.",
+          "Compress images right in your browser. We never store your files.",
         year: "2026",
         stack: ["React", "Vite"],
         accent: "#38bdf8",
@@ -233,7 +233,7 @@ export const HOME_SCROLL = {
         slug: "thumbpeek",
         category: "Website",
         description:
-          "Download video thumbnails at any resolution, without the sketchy ad-filled sites.",
+          "Download YouTube thumbnails at any size, without digging through sketchy, ad-packed sites.",
         year: "2026",
         stack: ["HTML", "CSS", "JS"],
         accent: "#ef4444",
@@ -243,7 +243,7 @@ export const HOME_SCROLL = {
         title: "MivqoGames",
         slug: "mivqogames",
         category: "Website",
-        description: "A game hub for quick browser games and small experiments.",
+        description: "A game hub full of quick browser games and little experiments.",
         year: "2026",
         stack: ["HTML", "CSS", "JS"],
         accent: "#f97316",

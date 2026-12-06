@@ -33,13 +33,14 @@ export default function About() {
             </span>
           </h1>
           <p className="about-lead">
-            I’m a self-taught creator. I spend most of my time developing new
-            websites, mods, and plugins, and drawing. I love to draw. My sleep
-            schedule is officially cooked: I stay awake until 1–3 AM, even
-            though I should be asleep by 11 PM. I’m trying to fix it. I’m a
-            21-year-old male. My favorite animals are cats, and my favorite food
-            is my aunt’s chicken and rice. I have three favorite fruits:
-            watermelon, mango, and grapes. My favorite of the three is mango.
+            I&apos;m a self-taught creator. Most of my time goes into building
+            websites, mods and plugins, and into drawing, which I love more than
+            almost anything. My sleep schedule is honestly cooked: I should be in
+            bed by 11 PM, but I&apos;m usually up until 1 to 3 AM. I&apos;m
+            working on it. I&apos;m a 21-year-old guy, my favorite animal is a
+            cat, and my favorite food is my aunt&apos;s chicken and rice. For
+            fruit I can&apos;t pick just one, so it&apos;s watermelon, mango and
+            grapes, though mango wins.
           </p>
         </header>
       </div>
